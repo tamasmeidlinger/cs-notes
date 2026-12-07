@@ -1,4 +1,5 @@
 ---
+
 title: "CS Notes"
 ---
 
@@ -1242,7 +1243,6 @@ In particular, antitrust lawsuits in the United States and Europe have been foun
 
 ![Software classification](images/software-classification.png)
 
-
 ### Components of an Operating System
 
 #### User Interface
@@ -1290,9 +1290,10 @@ An individual storage medium means one specific device or object used to store d
 **Example:**
 
 Imagine you have two USB flash drives:
+
 - **USB A** contains your school documents.
 - **USB B** contains your photos.
-Each USB drive has its own files and information about where those files are stored.
+  Each USB drive has its own files and information about where those files are stored.
 
 When you plug in **USB A** (**putting it online** or making it available to the computer), the file manager can read its records to identify the files stored on it.
 
@@ -1489,6 +1490,7 @@ The tasks associated with coordinating the execution of processes are handled by
 **-- Scheduler --**
 
 The scheduler:
+
 - maintains a record of the processes present in the computer system
 - introduces new processes to this pool, and removes completed processes from the pool
 
@@ -1523,6 +1525,7 @@ The procedure of changing from one process to another is called a **process swit
 Each time the dispatcher awards a time slice to a process, it initiates a timer circuit that will indicate the end of the slice by generating a signal called an **interrupt**.
 
 The CPU reacts to this interrupt signal in much the same way that **you** react when interrupted from a task.
+
 - You stop what you are doing
 - record where you are in the task (so that you will be able to return at a later time)
 - take care of the interrupting entity.
@@ -1578,6 +1581,7 @@ In short, progress on other tasks will be made while the I/O request is being pe
 #### Resource Allocation
 
 An operating system (OS) allocates machine resources to processes, including:
+
 - **File manager:** Allocates file access and storage space.
 - **Memory manager:** Allocates memory.
 - **Scheduler:** Allocates space in the process table.
@@ -1590,6 +1594,7 @@ Resource allocation must be carefully managed to prevent conflicts and system ma
 #### The Problem with Simple Flags
 
 A **flag** is a bit in memory used to track whether a resource is available:
+
 - **Clear (0):** Resource is available.
 - **Set (1):** Resource is allocated.
 
@@ -1602,6 +1607,7 @@ This can result in **two processes accessing the same resource simultaneously**,
 The solution is to make checking and setting the flag an **atomic operation** — an operation that cannot be interrupted halfway through.
 
 Two approaches are:
+
 - **Disable/enable interrupts:** Prevent interrupts during the flag-checking routine, then re-enable them afterward.
 - **Test-and-set instruction:** An atomic machine instruction that reads a flag's value and sets it in one indivisible operation.
 
@@ -1610,6 +1616,7 @@ Two approaches are:
 A **semaphore** is a synchronization mechanism used to control access to shared resources and prevent conflicting operations.
 
 For a binary semaphore:
+
 - `0` (clear): Resource is available.
 - `1` (set): Resource is occupied.
 
@@ -1624,6 +1631,7 @@ A **critical region** (or critical section) is a sequence of instructions that s
 **Mutual exclusion** is the requirement that only one process at a time can execute a protected critical region.
 
 A semaphore enforces mutual exclusion by ensuring that:
+
 1. A process checks and acquires the semaphore atomically.
 2. The process enters the critical region.
 3. The process exits the critical region and releases the semaphore.
@@ -1765,6 +1773,7 @@ During **login**, the user establishes contact with the OS and provides the requ
 The **super user** (also called the **administrator**) has highly privileged access to the OS.
 
 An administrator can:
+
 - Create and manage user accounts.
 - Change system settings.
 - Modify critical software packages.
@@ -1778,6 +1787,7 @@ Because administrators can make critical changes to a system, their accounts and
 **Auditing software** records and analyzes activities within a computer system to detect suspicious or unauthorized behavior.
 
 It can help identify:
+
 - Repeated failed login attempts, which may indicate attempts to guess a password.
 - Unusual activity within a user account, which may indicate that someone else has gained access.
 - Suspicious software or activities that may threaten system security.
@@ -1807,6 +1817,7 @@ Organizations often establish and enforce **security policies** that define user
 After gaining access to a system, an intruder—or an authorized user with malicious intent—may try to access information or introduce destructive software.
 
 An intruder using a regular user account may attempt to bypass the privileges assigned to that account. For example:
+
 - **Memory manager attack:** Attempting to access memory outside the process's assigned area.
 - **File manager attack:** Attempting to access files that the user is not authorized to retrieve.
 
@@ -1823,6 +1834,7 @@ To prevent this, CPUs designed for multiprogramming systems can use **special-pu
 **Remember**: Multiprogramming system: An operating system that keeps multiple processes in memory and switches the CPU between them so they can share processing time.
 
 During execution:
+
 1. The CPU checks each memory reference against the stored limits.
 2. If the reference is within the permitted range, execution can continue.
 3. If the reference falls outside the permitted range, the CPU generates an interrupt and transfers control to the OS.
@@ -1837,7 +1849,6 @@ A process cannot change its own memory limits. Instead:
 1. The process requests more memory from the operating system.
 2. The memory manager checks whether sufficient memory is available and allocates it if possible.
 3. The OS updates the special-purpose registers using privileged instructions while running in privileged mode.
-
 
 ### Privileged and Nonprivileged Modes
 
@@ -1902,31 +1913,205 @@ Operating system security depends on protecting resources, controlling user priv
 
 ### Software Classification Diagram
 
-![Software Classification Diagram](diagrams/pngs/software-classification.png)
+<!-- ![Software Classification Diagram](diagrams/pngs/software-classification.png) -->
+
+<img src="diagrams/svgs/software-classification.svg" height=400 width=1000>
 
 ### Operating System Architecture Diagram
 
-![Operating System Architecture Diagram](diagrams/pngs/os-architecture.png)
+<!-- ![Operating System Architecture Diagram](diagrams/pngs/os-architecture.png) -->
+
+<img src="diagrams/svgs/os-architecture.svg" height=500 width=1000>
 
 ### Boot Process Diagram
 
-![Boot Process Diagram](diagrams/pngs/boot-process.png){height=90%}
+<!-- ![Boot Process Diagram](diagrams/pngs/boot-process.png){height=90%} -->
+
+<img src="diagrams/svgs/boot-process-lr.svg" height=300 width=1000>
 
 ### Process Scheduling Diagram
 
-![Process Scheduling Diagram](diagrams/pngs/process-scheduling.png)
+<!-- ![Process Scheduling Diagram](diagrams/pngs/process-scheduling.png) -->
+
+<img src="diagrams/svgs/process-scheduling.svg" height=500 width=1000>
 
 ### Interrupt and Context Switch Diagram
 
-![Interrupt and Context Switch Diagram](diagrams/pngs/interrupt-context-switch.png)
+<!-- ![Interrupt and Context Switch Diagram](diagrams/pngs/interrupt-context-switch.png) -->
+
+<img src="diagrams/svgs/interrupt-context-switch.svg" height=500 width=1000>
+
+<!-- ![Process Switch](images/process-switch.png) -->
+
+<img src="images/process-switch.png" height=500 width=1000>
 
 ### Paging and Virtual Memory Diagram
 
-![Paging and Virtual Memory Diagram](diagrams/pngs/paging-virtual-memory.png){height=90%}
+<!-- ![Paging and Virtual Memory Diagram](diagrams/pngs/paging-virtual-memory.png){height=90%} -->
+
+<img src="diagrams/svgs/paging-virtual-memory.svg" height=600 width=600>
+
+### FIFO Scheduler
+
+<img src="images/fifo-scheduler.png" height=400>
+
+### The Round Robin Scheduler
+
+<img src="images/the-round-robin-scheduler.png" height=600>
+
+### Priority-based Round Robin Scheduler
+
+<img src="images/priority-round-robin.png" height=600>
 
 # Networking and the Internet
 
-Continue with networking here
+## Network Classifications and Topology
+
+![Network Classifications](./images/network-classification.png)
+
+![Network Topology](./images/network-class-topology.png)
+
+![Combining Networks](./images/combining-networks.png)
+
+![Combining Networks 2](./images/combining-networks2.png)
+
+## Network Protocols
+
+![Network Protocols](./images/protocols.png)
+
+![CSMA/CD](./images/csma-cd.png)
+
+![CSMA/CA](./images/csma-ca.png)
+
+## Methods of Process Communication
+
+![Methods of Process Communication](./images/methods-of-process-comm.png)
+
+## Distributed Systems
+
+![Distributed Systems](./images/distributed-systems.png)
+
+## Internet Architecture
+
+![Internet Architecture](./images/internet-arch.png)
+
+## IP Addressing
+
+### IP Address
+
+![IP Addressing](./images/ip-addressing.png)
+
+### Domains
+
+![Domains](./images/domains.png)
+
+### DNS
+
+![DNS](./images/dns.png)
+
+## ICANN
+
+![ICANN](./images/icann.png)
+
+## IP Address Classes
+
+![IP Address Classes](./images/ip-address-classes.png)
+
+![CIDR](./images/CIDR.png)
+
+![IPv4 limit](./images/ipv4-limit.png)
+
+![Private Addresses](./images/private-addresses.png)
+
+## NAT
+
+![NAT](./images/NAT.png)
+
+## World Wide Web
+
+### WWW
+
+![World Wide Web](./images/www.png)
+
+### URL
+
+![Typical URL](./images/typical-url.png)
+
+### XML
+
+![XML](./images/XML.png)
+
+### Client- and server-side activities
+
+![Client vs Server side activities](./images/client-vs-server.png)
+
+### Tools
+
+![CLI tools networking](./images/tools-networking.png)
+
+## Subnetting
+
+![Subnetting](./images/subnetting.png)
+
+## Internet Protocols
+
+### Layers
+
+![Internet Protocols](./images/internet-protocols.png)
+
+![Layered Protocol Stack](./images/layered-protocol-stack.png)
+
+![Internet Software Layers](./images/internet-software-layers.png)
+
+### Following a message through the Internet
+
+![Following a message](./images/following-a-message.png)
+
+![Encapsulation](./images/encapsulation-message.png)
+
+### Ports
+
+![Ports](./images/port-numbers.png)
+
+### TCP/IP Protocol Suite
+
+![TCP/IP Protocol Suite](./images/tcp-ip-protocol-suite.png)
+
+![TCP vs UDP](./images/tcp-vs-udp.png)
+
+### Sockets
+
+![Sockets](./images/sockets.png)
+
+![Sockets 2](./images/sockets2.png)
+
+![Client Server App using TCP](./images/client-server-app-tcp.png)
+
+### QUIC Protocol
+
+![QUIC Protocol](./images/QUIC-protocol.png)
+
+# Cybersecurity
+
+## Malware
+
+![Malware](./images/malware.png)
+
+## Security Mechanisms
+
+![Security Mechanisms](./images/security-mechanisms.png)
+
+## Cryptography
+
+![Cryptography](./images/cryptography.png)
+
+# Algorithms
+
+![Definition of algorithm](./images/def-algo.png)
+
+## The Euclidean Algorithm
+
+![Euclidean Algo](./images/euclidean-algo.png)
 
 # Other
 
@@ -1938,6 +2123,37 @@ Continue with networking here
 xxd <file>
 ```
 
+**See information about your CPU**
+
+```bash
+# On Linux
+lscpu
+```
+
+```bash
+# On Mac
+
+# CPU architecture
+uname -m
+
+# CPU model / chip
+sysctl -n machdep.cpu.brand_string
+
+# Number of logical CPUs
+sysctl -n hw.logicalcpu
+
+# Number of physical CPU cores
+sysctl -n hw.physicalcpu
+
+# Detailed hardware information
+system_profiler SPHardwareDataType
+
+# CPU and system architecture details
+sysctl -a | grep -E 'machdep.cpu|hw.ncpu'
+```
+
+CPU info:
+
 [Online Logic Gate Simulator](https://lgsim.io/app.html)
 
 [Vole Emulator](https://brookshear.jfagerberg.me/#)
@@ -1947,3 +2163,102 @@ xxd <file>
 ![Allowed exam aids](images/allowed-exam-aids.png)
 
 ![The role of algorithms](images/the-role-of-algorithms.png)
+
+![Mock exam info](images/mock-allowed-aids.png)
+
+![Observer](./images/observer-exam.png)
+
+# Exam Q&A
+
+## Operating Systems
+
+### Describe batch processing and interactive processing systems
+
+Batch processing runs submitted jobs in groups with little or no user interaction while they run. Interactive processing lets users provide input to a running program and receive responses as they work.
+
+### Describe the main components of an operating system
+
+The user interface communicates with users. The kernel handles core operations and includes the file manager, device drivers, memory manager, scheduler, and dispatcher.
+
+### Describe programs, jobs, and processes
+
+A program is a set of instructions. A job is a task, a unit of work submitted to the computer for processing; “unit of work” means one identifiable task the system can queue and handle as a whole, often consisting of a program, its input data, and any execution requirements. A process is a program currently executing under the OS, together with its current state.
+
+### Describe how an operating system schedules processes
+
+The scheduler tracks processes and selects a ready process, often by priority. The dispatcher gives it a time slice. Timer interrupts let the dispatcher save its state and switch to another process.
+
+### What is an operating system, and how does it differ from application software?
+
+An operating system controls the computer’s overall operation and provides the infrastructure applications use. Application software performs specific tasks for users.
+
+### What is the difference between a shell and a graphical user interface?
+
+A shell communicates through text. A graphical user interface communicates visually; its window manager assigns screen areas to applications and routes mouse actions.
+
+### What does the file manager do?
+
+It tracks files, their locations, access permissions, and available storage. It grants applications access when they open files.
+
+### What is a device driver?
+
+It translates general requests into device-specific commands and communicates with the device’s controller.
+
+### What are paging and virtual memory?
+
+Paging moves fixed-size pages between main memory and mass storage. Virtual memory is the larger memory space this makes the computer appear to have.
+
+### What happens during booting?
+
+The boot loader runs from nonvolatile memory and loads the operating system into main memory. The OS then takes control; firmware provides basic hardware and input/output routines during startup.
+
+### What is the difference between a ready process and a waiting process?
+
+A ready process can continue running. A waiting process is paused until an event occurs, such as an input/output operation finishing.
+
+### What is a context switch, and what role does an interrupt play?
+
+A context switch changes the CPU from one process to another. A timer interrupt returns control to the dispatcher, which saves the current process state and selects another ready process.
+
+### What is a semaphore, and how does it support mutual exclusion?
+
+A semaphore controls access to a shared resource. A process acquires it before entering a critical region and releases it afterward, ensuring only one process uses the region at a time. Acquisition must be atomic to prevent race conditions.
+
+### What is a deadlock, and how can an operating system address it?
+
+A deadlock occurs when processes wait indefinitely for resources held by one another. The OS can detect and correct deadlocks or prevent one of their required conditions. Spooling can queue printer output on storage so processes do not compete for the printer directly.
+
+### How does an operating system protect memory and critical operations?
+
+The CPU checks each process’s memory references against its assigned limits. Processes run in nonprivileged mode, while only the OS can execute privileged instructions; invalid access causes an interrupt.
+
+### How can an operating system help protect a system from unauthorized access?
+
+The OS uses user accounts and privileges to control access. Auditing software can record activity, and memory protection and privilege levels restrict what processes can do.
+
+### How does a multi-core system change process scheduling?
+
+The scheduler and dispatcher must choose which processes run on each core. Cores can run processes simultaneously, making coordination over shared resources more challenging.
+
+## Quick tips
+
+To convert integers represented in two's complement (works both ways):
+
+```
++5   00000101
+     ↓ invert
+     11111010
+     ↓ add 1
+-5   11111011
+```
+
+```
+-5   11111011
+     ↓ invert
+     00000100
+     ↓ add 1
++5   00000101
+```
+
+> [!IMPORTANT]
+> the most negative value in a fixed-width range is a special overflow case!
